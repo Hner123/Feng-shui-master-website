@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Master Liu Wei - Feng Shui Expert</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Georgia", serif;
+        line-height: 1.6;
+        color: #2d3748;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(
+          135deg,
+          #1a365d 0%,
+          #2d5a87 50%,
+          #4a90b8 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("https://images.unsplash.com/photo-1544967882-1b5ad9d4d13a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80")
+          center/cover;
+        opacity: 0.15;
+        z-index: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        color: white;
+        text-align: center;
+        animation: fadeInUp 1.5s ease-out;
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        font-weight: 300;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .hero-subtitle {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+        font-weight: 300;
+      }
+
+      .cta-button {
+        display: inline-block;
+        background: linear-gradient(45deg, #d4af37, #f4d03f);
+        color: #1a365d;
+        padding: 15px 40px;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(212, 175, 55, 0.4);
+        background: linear-gradient(45deg, #f4d03f, #d4af37);
+      }
+
+      /* Navigation */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(26, 54, 93, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+
+      nav.scrolled {
+        background: rgba(26, 54, 93, 0.98);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #d4af37;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s ease;
+        font-weight: 500;
+      }
+
+      .nav-links a:hover {
+        color: #d4af37;
+      }
+
+      /* About Section */
+      .about {
+        padding: 100px 0;
+        background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .about-image {
+        position: relative;
+      }
+
+      .about-image img {
+        width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+      }
+
+      .about-image:hover img {
+        transform: scale(1.05);
+      }
+
+      .about-content h2 {
+        font-size: 3rem;
+        margin-bottom: 2rem;
+        color: #1a365d;
+        font-weight: 300;
+      }
+
+      .about-content p {
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+        color: #4a5568;
+        line-height: 1.8;
+      }
+
+      /* Services Section */
+      .services {
+        padding: 100px 0;
+        background: #1a365d;
+        color: white;
+      }
+
+      .services h2 {
+        text-align: center;
+        font-size: 3rem;
+        margin-bottom: 4rem;
+        font-weight: 300;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+      }
+
+      .service-card {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 40px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+        text-align: center;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .service-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(45deg, #d4af37, #f4d03f);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 2rem;
+      }
+
+      .service-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: #d4af37;
+      }
+
+      /* Testimonials */
+      .testimonials {
+        padding: 100px 0;
+        background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+      }
+
+      .testimonials h2 {
+        text-align: center;
+        font-size: 3rem;
+        margin-bottom: 4rem;
+        color: #1a365d;
+        font-weight: 300;
+      }
+
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 40px;
+      }
+
+      .testimonial {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        position: relative;
+      }
+
+      .testimonial::before {
+        content: '"';
+        position: absolute;
+        top: -10px;
+        left: 20px;
+        font-size: 4rem;
+        color: #d4af37;
+        font-family: serif;
+      }
+
+      .testimonial-text {
+        font-style: italic;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+        color: #4a5568;
+      }
+
+      .testimonial-author {
+        font-weight: 600;
+        color: #1a365d;
+      }
+
+      /* Contact Section */
+      .contact {
+        padding: 100px 0;
+        background: #1a365d;
+        color: white;
+        text-align: center;
+      }
+
+      .contact h2 {
+        font-size: 3rem;
+        margin-bottom: 2rem;
+        font-weight: 300;
+      }
+
+      .contact p {
+        font-size: 1.2rem;
+        margin-bottom: 3rem;
+        opacity: 0.9;
+      }
+
+      .contact-form {
+        max-width: 600px;
+        margin: 0 auto;
+        display: grid;
+        gap: 20px;
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        padding: 15px 20px;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .contact-form input::placeholder,
+      .contact-form textarea::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .contact-form button {
+        background: linear-gradient(45deg, #d4af37, #f4d03f);
+        color: #1a365d;
+        padding: 15px 40px;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .contact-form button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1.2rem;
+        }
+
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .about-content h2,
+        .services h2,
+        .testimonials h2,
+        .contact h2 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav id="navbar">
+      <div class="container">
+        <div class="nav-container">
+          <div class="logo">Master Liu Wei</div>
+          <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Master Liu Wei</h1>
+          <p class="hero-subtitle">Ancient Wisdom for Modern Living</p>
+          <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9">
+            Transform your space, transform your life with authentic Feng Shui
+            mastery
+          </p>
+          <a href="#contact" class="cta-button">Book Consultation</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-grid fade-in">
+          <div class="about-image">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+              alt="Master Liu Wei"
+            />
+          </div>
+          <div class="about-content">
+            <h2>The Master's Journey</h2>
+            <p>
+              With over 25 years of dedicated study and practice, Master Liu Wei
+              brings authentic ancient Chinese Feng Shui wisdom to the modern
+              world. Trained in the traditional schools of Form and Compass Feng
+              Shui in Beijing, he has helped thousands of clients harmonize
+              their living and working spaces.
+            </p>
+            <p>
+              Master Liu's approach combines classical principles with
+              contemporary understanding, creating personalized solutions that
+              resonate with today's lifestyle while honoring timeless wisdom.
+            </p>
+            <p>
+              His expertise spans residential consultations, commercial space
+              optimization, and teaching the profound art of environmental
+              harmony to students worldwide.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+      <div class="container">
+        <h2 class="fade-in">Services & Expertise</h2>
+        <div class="services-grid">
+          <div class="service-card fade-in">
+            <div class="service-icon">🏠</div>
+            <h3>Residential Consultations</h3>
+            <p>
+              Complete home analysis and energy optimization for health, wealth,
+              and relationships. Personalized solutions for every room and
+              family member.
+            </p>
+          </div>
+          <div class="service-card fade-in">
+            <div class="service-icon">🏢</div>
+            <h3>Commercial Feng Shui</h3>
+            <p>
+              Enhance business success and workplace harmony. Office layouts,
+              retail spaces, and corporate environments designed for prosperity.
+            </p>
+          </div>
+          <div class="service-card fade-in">
+            <div class="service-icon">🧭</div>
+            <h3>Flying Star Analysis</h3>
+            <p>
+              Advanced time-based Feng Shui calculations to harness beneficial
+              energies and neutralize challenging influences throughout the
+              year.
+            </p>
+          </div>
+          <div class="service-card fade-in">
+            <div class="service-icon">🌿</div>
+            <h3>Garden & Landscape</h3>
+            <p>
+              Outdoor space design that complements your property's energy flow.
+              Water features, plant selection, and pathway optimization.
+            </p>
+          </div>
+          <div class="service-card fade-in">
+            <div class="service-icon">📚</div>
+            <h3>Feng Shui Education</h3>
+            <p>
+              Workshops, seminars, and certification programs for those seeking
+              to understand and apply Feng Shui principles in their own lives.
+            </p>
+          </div>
+          <div class="service-card fade-in">
+            <div class="service-icon">🔮</div>
+            <h3>Date Selection</h3>
+            <p>
+              Auspicious timing for important life events, business launches,
+              moving dates, and major decisions using traditional Chinese
+              metaphysics.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <h2 class="fade-in">Client Transformations</h2>
+        <div class="testimonial-grid">
+          <div class="testimonial fade-in">
+            <p class="testimonial-text">
+              Master Liu's consultation transformed our home completely. Within
+              months, my husband received a promotion and our family
+              relationships improved dramatically. The energy shift was palpable
+              from day one.
+            </p>
+            <div class="testimonial-author">— Sarah Chen, Entrepreneur</div>
+          </div>
+          <div class="testimonial fade-in">
+            <p class="testimonial-text">
+              Our restaurant was struggling until we implemented Master Liu's
+              recommendations. Revenue increased by 40% in the first quarter,
+              and the atmosphere became so much more welcoming to customers.
+            </p>
+            <div class="testimonial-author">
+              — Michael Rodriguez, Restaurant Owner
+            </div>
+          </div>
+          <div class="testimonial fade-in">
+            <p class="testimonial-text">
+              I was skeptical at first, but the changes to my office space led
+              to increased creativity and focus. My productivity and job
+              satisfaction have never been higher. Master Liu's knowledge is
+              truly profound.
+            </p>
+            <div class="testimonial-author">
+              — Dr. Amanda Williams, Architect
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2 class="fade-in">Begin Your Transformation</h2>
+        <p class="fade-in">
+          Ready to harmonize your space and unlock your potential? Let's discuss
+          how Feng Shui can enhance your life.
+        </p>
+
+        <form class="contact-form fade-in" onsubmit="handleSubmit(event)">
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            required
+          />
+          <input type="tel" name="phone" placeholder="Phone Number" />
+          <textarea
+            name="message"
+            rows="5"
+            placeholder="Tell me about your space and goals..."
+            required
+          ></textarea>
+          <button type="submit">Schedule Consultation</button>
+        </form>
+
+        <div
+          style="
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+          "
+        >
+          <p style="font-size: 1.1rem; margin-bottom: 1rem">
+            📞 +1 (555) 123-FENG
+          </p>
+          <p style="font-size: 1.1rem; margin-bottom: 1rem">
+            ✉️ master@liuweifengshui.com
+          </p>
+          <p style="font-size: 1rem; opacity: 0.8">
+            Consultations available worldwide • In-person & Virtual sessions
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Navbar background change on scroll
+      window.addEventListener("scroll", function () {
+        const navbar = document.getElementById("navbar");
+        if (window.scrollY > 50) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+      });
+
+      // Fade in animation on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".fade-in").forEach((el) => {
+        observer.observe(el);
+      });
+
+      // Form submission
+      function handleSubmit(event) {
+        event.preventDefault();
+        alert(
+          "Thank you for your interest! Master Liu will contact you within 24 hours to schedule your consultation."
+        );
+      }
+
+      // Parallax effect for hero background
+      window.addEventListener("scroll", function () {
+        const scrolled = window.pageYOffset;
+        const hero = document.querySelector(".hero::before");
+        if (hero) {
+          const rate = scrolled * -0.5;
+          hero.style.transform = `translate3d(0, ${rate}px, 0)`;
+        }
+      });
+    </script>
+  </body>
+</html>
